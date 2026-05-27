@@ -1,0 +1,248 @@
+.container {
+  padding: 0;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  background: white;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.match-entry {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  background: #fff0f0;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #ff6b6b;
+}
+
+.match-icon {
+  margin-right: 8rpx;
+}
+
+.tab-bar {
+  display: flex;
+  background: white;
+  padding: 0 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #999;
+  position: relative;
+}
+
+.tab.active {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: #ff6b6b;
+  border-radius: 2rpx;
+}
+
+.badge {
+  position: absolute;
+  top: 12rpx;
+  right: 20%;
+  min-width: 32rpx;
+  height: 32rpx;
+  background: #ff3b30;
+  color: white;
+  font-size: 20rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8rpx;
+}
+
+.chat-list {
+  padding: 20rpx;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.avatar-wrapper {
+  position: relative;
+  margin-right: 24rpx;
+}
+
+.chat-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 4rpx;
+  right: 4rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background: #4cd964;
+  border-radius: 50%;
+  border: 3rpx solid white;
+}
+
+.chat-info {
+  flex: 1;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.chat-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.chat-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.chat-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preview-text {
+  font-size: 26rpx;
+  color: #999;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unread-badge {
+  min-width: 36rpx;
+  height: 36rpx;
+  background: #ff3b30;
+  color: white;
+  font-size: 20rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8rpx;
+  margin-left: 16rpx;
+}
+
+.like-list,
+.visited-list {
+  padding: 20rpx;
+}
+
+.like-item {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.like-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.like-info {
+  flex: 1;
+}
+
+.like-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.like-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.like-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.like-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.like-btn {
+  padding: 12rpx 32rpx;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  border: none;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 30rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.empty-subtitle {
+  font-size: 26rpx;
+  color: #999;
+}

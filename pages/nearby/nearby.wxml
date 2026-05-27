@@ -1,0 +1,94 @@
+<view class="container">
+  <view class="header">
+    <text class="title">附近的人</text>
+    <view class="location-info">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{locationText}}</text>
+    </view>
+  </view>
+
+  <view class="filter-bar">
+    <view class="filter-item" bindtap="showDistanceFilter">
+      <text class="filter-text">距离 {{distanceFilterText}}</text>
+      <text class="filter-arrow">▾</text>
+    </view>
+    <view class="filter-item" bindtap="showGenderFilter">
+      <text class="filter-text">性别 {{genderFilterText}}</text>
+      <text class="filter-arrow">▾</text>
+    </view>
+    <view class="filter-item" bindtap="refreshLocation">
+      <text class="refresh-icon">🔄</text>
+    </view>
+  </view>
+
+  <view class="user-list" wx:if="{{userList.length > 0}}">
+    <view 
+      wx:for="{{userList}}" 
+      wx:key="id" 
+      class="user-card"
+      bindtap="goUserDetail"
+      data-user="{{item}}"
+    >
+      <image src="{{item.avatar}}" class="user-avatar"/>
+      <view class="user-info">
+        <view class="user-basic">
+          <text class="user-name">{{item.nickname}}</text>
+          <text class="user-age">{{item.age}}岁</text>
+          <text class="verified" wx:if="{{item.isVerified}}">✓</text>
+        </view>
+        <view class="user-tags">
+          <text class="user-tag">{{item.height}}cm</text>
+          <text class="user-tag">{{item.education}}</text>
+          <text class="user-tag">{{item.occupation}}</text>
+        </view>
+        <view class="user-distance">
+          <text class="distance-icon">📍</text>
+          <text class="distance-text">{{item.distance}}km</text>
+        </view>
+      </view>
+      <view class="user-action" catchtap="likeUser" data-user="{{item}}">
+        <text class="heart-icon {{item.isLiked ? 'liked' : ''}}">{{item.isLiked ? '❤️' : '🤍'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{userList.length === 0}}">
+    <text class="empty-icon">👀</text>
+    <text class="empty-text">附近暂时没有找到用户</text>
+    <text class="empty-subtitle">试试调整筛选条件</text>
+  </view>
+
+  <view class="filter-popup" wx:if="{{showDistancePopup}}" catchtap="hideFilterPopup">
+    <view class="popup-content" catchtap="">
+      <view class="popup-title">选择距离</view>
+      <view class="popup-options">
+        <view 
+          wx:for="{{distanceOptions}}" 
+          wx:key="value"
+          class="popup-option {{distanceFilter === item.value ? 'active' : ''}}"
+          bindtap="selectDistance"
+          data-value="{{item.value}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="filter-popup" wx:if="{{showGenderPopup}}" catchtap="hideFilterPopup">
+    <view class="popup-content" catchtap="">
+      <view class="popup-title">选择性别</view>
+      <view class="popup-options">
+        <view 
+          wx:for="{{genderOptions}}" 
+          wx:key="value"
+          class="popup-option {{genderFilter === item.value ? 'active' : ''}}"
+          bindtap="selectGender"
+          data-value="{{item.value}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

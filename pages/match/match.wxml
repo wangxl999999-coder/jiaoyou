@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="header">
+    <text class="title">我的匹配</text>
+  </view>
+
+  <view class="match-list" wx:if="{{matchList.length > 0}}">
+    <view 
+      wx:for="{{matchList}}" 
+      wx:key="id" 
+      class="match-card"
+      bindtap="goChat"
+      data-user="{{item}}"
+    >
+      <view class="match-avatars">
+        <image src="{{item.avatar}}" class="match-avatar"/>
+        <text class="match-heart">💕</text>
+        <image src="{{myAvatar}}" class="match-avatar mine"/>
+      </view>
+      <text class="match-name">{{item.nickname}}</text>
+      <text class="match-time">{{item.matchTime}}</text>
+      <button class="chat-btn btn-primary" catchtap="goChat" data-user="{{item}}">发消息</button>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{matchList.length === 0}}">
+    <text class="empty-icon">💑</text>
+    <text class="empty-text">还没有匹配</text>
+    <text class="empty-subtitle">右滑喜欢用户，互相喜欢即可匹配</text>
+    <button class="go-btn btn-primary" bindtap="goHome">去匹配</button>
+  </view>
+</view>

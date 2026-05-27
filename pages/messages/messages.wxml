@@ -1,0 +1,104 @@
+<view class="container">
+  <view class="header">
+    <text class="title">消息</text>
+    <view class="match-entry" bindtap="goMatch">
+      <text class="match-icon">💕</text>
+      <text>匹配</text>
+    </view>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab {{currentTab === 'chat' ? 'active' : ''}}" bindtap="switchTab" data-tab="chat">
+      聊天
+      <text class="badge" wx:if="{{unreadTotal > 0}}">{{unreadTotal}}</text>
+    </view>
+    <view class="tab {{currentTab === 'like' ? 'active' : ''}}" bindtap="switchTab" data-tab="like">
+      喜欢我
+      <text class="badge" wx:if="{{likeCount > 0}}">{{likeCount}}</text>
+    </view>
+    <view class="tab {{currentTab === 'visited' ? 'active' : ''}}" bindtap="switchTab" data-tab="visited">
+      看过我
+    </view>
+  </view>
+
+  <view class="chat-list" wx:if="{{currentTab === 'chat'}}">
+    <view 
+      wx:for="{{messageList}}" 
+      wx:key="id" 
+      class="chat-item"
+      bindtap="goChat"
+      data-user="{{item}}"
+    >
+      <view class="avatar-wrapper">
+        <image src="{{item.avatar}}" class="chat-avatar"/>
+        <text class="online-dot" wx:if="{{item.online}}"></text>
+      </view>
+      <view class="chat-info">
+        <view class="chat-header">
+          <text class="chat-name">{{item.nickname}}</text>
+          <text class="chat-time">{{item.lastTime}}</text>
+        </view>
+        <view class="chat-preview">
+          <text class="preview-text">{{item.lastMessage}}</text>
+          <text class="unread-badge" wx:if="{{item.unreadCount > 0}}">{{item.unreadCount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{messageList.length === 0}}">
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">暂无消息</text>
+      <text class="empty-subtitle">去首页匹配更多好友吧</text>
+    </view>
+  </view>
+
+  <view class="like-list" wx:if="{{currentTab === 'like'}}">
+    <view 
+      wx:for="{{likeList}}" 
+      wx:key="id" 
+      class="like-item"
+      bindtap="goUserDetail"
+      data-user="{{item}}"
+    >
+      <image src="{{item.avatar}}" class="like-avatar"/>
+      <view class="like-info">
+        <text class="like-name">{{item.nickname}}</text>
+        <text class="like-desc">{{item.age}}岁 · {{item.city}}</text>
+      </view>
+      <view class="like-action">
+        <text class="like-time">{{item.likeTime || '刚刚'}}</text>
+        <button class="like-btn btn-primary" catchtap="likeBack" data-user="{{item}}">心动</button>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{likeList.length === 0}}">
+      <text class="empty-icon">💝</text>
+      <text class="empty-text">还没有人喜欢你</text>
+      <text class="empty-subtitle">完善资料提高曝光度</text>
+    </view>
+  </view>
+
+  <view class="visited-list" wx:if="{{currentTab === 'visited'}}">
+    <view 
+      wx:for="{{visitedList}}" 
+      wx:key="id" 
+      class="like-item"
+      bindtap="goUserDetail"
+      data-user="{{item}}"
+    >
+      <image src="{{item.avatar}}" class="like-avatar"/>
+      <view class="like-info">
+        <text class="like-name">{{item.nickname}}</text>
+        <text class="like-desc">{{item.age}}岁 · {{item.city}}</text>
+      </view>
+      <view class="like-action">
+        <text class="like-time">{{item.visitTime || '今天'}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{visitedList.length === 0}}">
+      <text class="empty-icon">👀</text>
+      <text class="empty-text">暂无访客</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,108 @@
+<view class="container">
+  <swiper class="photo-swiper" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff">
+    <swiper-item wx:for="{{user.photos}}" wx:key="*this">
+      <image src="{{item}}" class="photo-img" mode="aspectFill"/>
+    </swiper-item>
+  </swiper>
+
+  <view class="back-btn" bindtap="goBack">
+    <text class="back-icon">‹</text>
+  </view>
+
+  <view class="more-btn" bindtap="showMoreOptions">
+    <text class="more-icon">⋯</text>
+  </view>
+
+  <view class="user-info">
+    <view class="basic-info">
+      <view class="name-row">
+        <text class="user-name">{{user.nickname}}</text>
+        <text class="user-age">{{user.age}}岁</text>
+        <text class="verified-tag" wx:if="{{user.isVerified}}">✓ 已认证</text>
+      </view>
+      <view class="location-row">
+        <text class="location-icon">📍</text>
+        <text class="location-text">{{user.city}}</text>
+        <text class="match-score">匹配度 {{user.matchScore}}%</text>
+      </view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">基本资料</view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">身高</text>
+          <text class="info-value">{{user.height}}cm</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">体重</text>
+          <text class="info-value">{{user.weight || '--'}}kg</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">学历</text>
+          <text class="info-value">{{user.education}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">职业</text>
+          <text class="info-value">{{user.occupation}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">收入</text>
+          <text class="info-value">{{user.income}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">星座</text>
+          <text class="info-value">{{user.zodiac || '--'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">兴趣爱好</view>
+      <view class="hobby-tags">
+        <text class="hobby-tag" wx:for="{{user.hobbies}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">个人介绍</view>
+      <text class="intro-text">{{user.introduction}}</text>
+    </view>
+
+    <view class="info-section" wx:if="{{user.preferredAgeMin || user.preferredEducation}}">
+      <view class="section-title">择偶要求</view>
+      <view class="requirement-list">
+        <text class="req-item" wx:if="{{user.preferredAgeMin}}">年龄：{{user.preferredAgeMin}}-{{user.preferredAgeMax}}岁</text>
+        <text class="req-item" wx:if="{{user.preferredHeightMin}}">身高：{{user.preferredHeightMin}}-{{user.preferredHeightMax}}cm</text>
+        <text class="req-item" wx:if="{{user.preferredEducation}}">学历：{{user.preferredEducation}}及以上</text>
+        <text class="req-item" wx:if="{{user.preferredIncomeMin}}">收入：{{user.preferredIncomeMin}}及以上</text>
+        <text class="req-item" wx:if="{{user.preferredCity}}">城市：{{user.preferredCity}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <view class="action-btn heart-btn {{isLiked ? 'liked' : ''}}" bindtap="toggleLike">
+      <text class="btn-icon">{{isLiked ? '❤️' : '🤍'}}</text>
+      <text class="btn-text">{{isLiked ? '已喜欢' : '喜欢'}}</text>
+    </view>
+    <view class="action-btn chat-btn" bindtap="goChat">
+      <text class="btn-icon">💬</text>
+      <text class="btn-text">私聊</text>
+    </view>
+  </view>
+
+  <view class="action-sheet" wx:if="{{showActionSheet}}" catchtap="hideActionSheet">
+    <view class="sheet-content" catchtap="">
+      <view class="sheet-item" bindtap="reportUser">
+        <text class="sheet-text danger">举报用户</text>
+      </view>
+      <view class="sheet-item" bindtap="blockUser">
+        <text class="sheet-text danger">拉黑屏蔽</text>
+      </view>
+      <view class="sheet-item cancel" bindtap="hideActionSheet">
+        <text class="sheet-text">取消</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,290 @@
+<view class="container">
+  <view class="header">
+    <text class="title">完善个人资料</text>
+    <text class="subtitle">完善资料，让TA更了解你</text>
+  </view>
+
+  <scroll-view scroll-y class="form-scroll">
+    <view class="section">
+      <view class="section-title">基本信息</view>
+      
+      <view class="avatar-section">
+        <text class="label">头像</text>
+        <view class="avatar-upload" bindtap="uploadAvatar">
+          <image wx:if="{{formData.avatar}}" src="{{formData.avatar}}" class="avatar-img"/>
+          <view wx:else class="avatar-placeholder">
+            <text class="plus-icon">+</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="label">昵称</text>
+        <view class="input-wrapper">
+          <input 
+            placeholder="请输入昵称" 
+            value="{{formData.nickname}}"
+            bindinput="onInput"
+            data-field="nickname"
+          />
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="label">性别</text>
+        <view class="gender-selector">
+          <view 
+            class="gender-option {{formData.gender === 'male' ? 'active' : ''}}"
+            bindtap="selectGender"
+            data-gender="male"
+          >
+            <text class="gender-icon">👨</text>
+            <text>男</text>
+          </view>
+          <view 
+            class="gender-option {{formData.gender === 'female' ? 'active' : ''}}"
+            bindtap="selectGender"
+            data-gender="female"
+          >
+            <text class="gender-icon">👩</text>
+            <text>女</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-group half">
+          <text class="label">出生日期</text>
+          <picker mode="date" value="{{formData.birthday}}" bindchange="onBirthdayChange">
+            <view class="picker-wrapper">
+              <text class="{{formData.birthday ? '' : 'placeholder'}}">{{formData.birthday || '请选择'}}</text>
+              <text class="arrow">›</text>
+            </view>
+          </picker>
+        </view>
+        <view class="form-group half">
+          <text class="label">年龄</text>
+          <view class="input-wrapper">
+            <text class="age-text">{{age || '--'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-group half">
+          <text class="label">身高(cm)</text>
+          <view class="input-wrapper">
+            <input 
+              type="number" 
+              placeholder="身高" 
+              value="{{formData.height}}"
+              bindinput="onInput"
+              data-field="height"
+            />
+          </view>
+        </view>
+        <view class="form-group half">
+          <text class="label">体重(kg)</text>
+          <view class="input-wrapper">
+            <input 
+              type="number" 
+              placeholder="体重" 
+              value="{{formData.weight}}"
+              bindinput="onInput"
+              data-field="weight"
+            />
+          </view>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="label">所在城市</text>
+        <picker mode="selector" range="{{cityList}}" value="{{cityIndex}}" bindchange="onCityChange">
+          <view class="picker-wrapper">
+            <text class="{{formData.city ? '' : 'placeholder'}}">{{formData.city || '请选择城市'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="label">学历</text>
+        <picker mode="selector" range="{{educationList}}" value="{{educationIndex}}" bindchange="onEducationChange">
+          <view class="picker-wrapper">
+            <text class="{{formData.education ? '' : 'placeholder'}}">{{formData.education || '请选择学历'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <view class="form-group half">
+          <text class="label">职业</text>
+          <view class="input-wrapper">
+            <input 
+              placeholder="请输入职业" 
+              value="{{formData.occupation}}"
+              bindinput="onInput"
+              data-field="occupation"
+            />
+          </view>
+        </view>
+        <view class="form-group half">
+          <text class="label">月收入</text>
+          <picker mode="selector" range="{{incomeList}}" value="{{incomeIndex}}" bindchange="onIncomeChange">
+            <view class="picker-wrapper">
+              <text class="{{formData.income ? '' : 'placeholder'}}">{{formData.income || '请选择'}}</text>
+              <text class="arrow">›</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">我的照片</view>
+      <view class="photo-grid">
+        <view 
+          wx:for="{{formData.photos}}" 
+          wx:key="index" 
+          class="photo-item"
+          bindtap="previewPhoto"
+          data-index="{{index}}"
+        >
+          <image src="{{item}}" class="photo-img" mode="aspectFill"/>
+          <text class="delete-photo" bindtap="deletePhoto" data-index="{{index}}">×</text>
+        </view>
+        <view 
+          wx:if="{{formData.photos.length < 9}}" 
+          class="photo-item add-photo"
+          bindtap="addPhoto"
+        >
+          <text class="plus-icon">+</text>
+          <text class="add-text">添加照片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">兴趣爱好</view>
+      <view class="hobby-tags">
+        <view 
+          wx:for="{{hobbiesList}}" 
+          wx:key="*this"
+          class="tag {{formData.hobbies.includes(item) ? 'active' : ''}}"
+          bindtap="toggleHobby"
+          data-hobby="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">个人简介</view>
+      <view class="textarea-wrapper">
+        <textarea 
+          placeholder="介绍一下自己，让大家更了解你..."
+          value="{{formData.introduction}}"
+          bindinput="onInput"
+          data-field="introduction"
+          maxlength="200"
+          auto-height
+        />
+        <text class="char-count">{{formData.introduction.length}}/200</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">择偶条件</view>
+      
+      <view class="form-group">
+        <text class="label">年龄范围</text>
+        <view class="range-selector">
+          <view class="range-input">
+            <input 
+              type="number" 
+              placeholder="最小" 
+              value="{{formData.preferredAgeMin}}"
+              bindinput="onInput"
+              data-field="preferredAgeMin"
+            />
+          </view>
+          <text class="range-sep">-</text>
+          <view class="range-input">
+            <input 
+              type="number" 
+              placeholder="最大" 
+              value="{{formData.preferredAgeMax}}"
+              bindinput="onInput"
+              data-field="preferredAgeMax"
+            />
+          </view>
+          <text class="range-unit">岁</text>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="label">身高范围</text>
+        <view class="range-selector">
+          <view class="range-input">
+            <input 
+              type="number" 
+              placeholder="最小" 
+              value="{{formData.preferredHeightMin}}"
+              bindinput="onInput"
+              data-field="preferredHeightMin"
+            />
+          </view>
+          <text class="range-sep">-</text>
+          <view class="range-input">
+            <input 
+              type="number" 
+              placeholder="最大" 
+              value="{{formData.preferredHeightMax}}"
+              bindinput="onInput"
+              data-field="preferredHeightMax"
+            />
+          </view>
+          <text class="range-unit">cm</text>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="label">最低学历</text>
+        <picker mode="selector" range="{{educationList}}" value="{{preferredEducationIndex}}" bindchange="onPreferredEducationChange">
+          <view class="picker-wrapper">
+            <text class="{{formData.preferredEducation ? '' : 'placeholder'}}">{{formData.preferredEducation || '请选择'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="label">最低收入</text>
+        <picker mode="selector" range="{{incomeList}}" value="{{preferredIncomeIndex}}" bindchange="onPreferredIncomeChange">
+          <view class="picker-wrapper">
+            <text class="{{formData.preferredIncomeMin ? '' : 'placeholder'}}">{{formData.preferredIncomeMin || '请选择'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="label">期望城市</text>
+        <picker mode="selector" range="{{cityList}}" value="{{preferredCityIndex}}" bindchange="onPreferredCityChange">
+          <view class="picker-wrapper">
+            <text class="{{formData.preferredCity ? '' : 'placeholder'}}">{{formData.preferredCity || '请选择城市'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="footer">
+    <button class="submit-btn btn-primary" bindtap="submitProfile">
+      保存资料
+    </button>
+  </view>
+</view>

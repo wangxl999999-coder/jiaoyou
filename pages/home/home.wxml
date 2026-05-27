@@ -1,0 +1,100 @@
+<view class="container">
+  <view class="header">
+    <view class="header-left">
+      <text class="logo">💕</text>
+      <text class="title">为你推荐</text>
+    </view>
+    <view class="header-right">
+      <view class="filter-btn" bindtap="goFilter">
+        <text class="filter-icon">🔍</text>
+        <text>筛选</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card-stack" wx:if="{{recommendList.length > 0}}">
+    <view 
+      wx:for="{{recommendList}}" 
+      wx:key="id"
+      class="card {{index === currentIndex ? 'active' : ''}} {{index < currentIndex ? 'hidden' : ''}}"
+      style="z-index: {{10 - index}}; transform: translate(0, {{index * 10}}rpx) scale({{1 - index * 0.02}})"
+      data-index="{{index}}"
+      data-user="{{item}}"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    >
+      <view class="card-content">
+        <swiper class="card-swiper" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff" circular>
+          <swiper-item wx:for="{{item.photos}}" wx:key="*this" wx:for-item="photo">
+            <image src="{{photo}}" class="card-image" mode="aspectFill"/>
+          </swiper-item>
+        </swiper>
+
+        <view class="card-gradient"></view>
+
+        <view class="card-info">
+          <view class="user-basic">
+            <text class="user-name">{{item.nickname}}</text>
+            <text class="user-age">{{item.age}}岁</text>
+            <text class="verified" wx:if="{{item.isVerified}}">✓ 已认证</text>
+          </view>
+          <view class="user-detail">
+            <text class="detail-tag">{{item.height}}cm</text>
+            <text class="detail-tag">{{item.education}}</text>
+            <text class="detail-tag">{{item.city}}</text>
+          </view>
+          <view class="match-score">
+            <text class="score-label">匹配度</text>
+            <text class="score-value">{{item.matchScore}}%</text>
+          </view>
+          <view class="user-intro">{{item.introduction}}</view>
+          <view class="user-hobbies">
+            <text class="hobby-tag" wx:for="{{item.hobbies}}" wx:key="*this" wx:for-item="hobby">{{hobby}}</text>
+          </view>
+        </view>
+
+        <view class="swipe-overlay like" style="opacity: {{swipeDirection === 'right' ? Math.min(Math.abs(swipeDistance) / 100, 1) : 0}}">
+          <text class="overlay-text">喜欢</text>
+        </view>
+        <view class="swipe-overlay nope" style="opacity: {{swipeDirection === 'left' ? Math.min(Math.abs(swipeDistance) / 100, 1) : 0}}">
+          <text class="overlay-text">跳过</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{recommendList.length === 0 || currentIndex >= recommendList.length}}">
+    <text class="empty-icon">💝</text>
+    <text class="empty-text">暂时没有更多推荐了</text>
+    <button class="refresh-btn btn-outline" bindtap="refreshRecommend">刷新推荐</button>
+  </view>
+
+  <view class="action-bar" wx:if="{{recommendList.length > 0 && currentIndex < recommendList.length}}">
+    <view class="action-btn nope-btn" bindtap="swipeLeft">
+      <text class="btn-icon">✕</text>
+    </view>
+    <view class="action-btn super-btn" bindtap="superLike">
+      <text class="btn-icon">⭐</text>
+    </view>
+    <view class="action-btn like-btn" bindtap="swipeRight">
+      <text class="btn-icon">❤</text>
+    </view>
+  </view>
+
+  <view class="match-modal" wx:if="{{showMatch}}" catchtouchmove="true">
+    <view class="match-content">
+      <text class="match-title">🎉 配对成功！</text>
+      <view class="match-avatars">
+        <image src="{{myAvatar}}" class="match-avatar"/>
+        <text class="match-heart">💕</text>
+        <image src="{{matchedUser.avatar}}" class="match-avatar"/>
+      </view>
+      <text class="match-text">你和{{matchedUser.nickname}}互相喜欢</text>
+      <view class="match-actions">
+        <button class="match-btn message-btn" bindtap="goChat">发消息</button>
+        <button class="match-btn continue-btn" bindtap="closeMatch">继续滑动</button>
+      </view>
+    </view>
+  </view>
+</view>

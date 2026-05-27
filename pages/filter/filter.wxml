@@ -1,0 +1,129 @@
+<view class="container">
+  <view class="header">
+    <text class="title">筛选条件</text>
+    <text class="reset-btn" bindtap="resetFilter">重置</text>
+  </view>
+
+  <scroll-view scroll-y class="filter-content">
+    <view class="section">
+      <view class="section-title">年龄</view>
+      <view class="range-slider">
+        <view class="range-inputs">
+          <input 
+            type="number" 
+            placeholder="最小" 
+            value="{{filterData.ageMin}}"
+            bindinput="onInput"
+            data-field="ageMin"
+          />
+          <text class="sep">-</text>
+          <input 
+            type="number" 
+            placeholder="最大" 
+            value="{{filterData.ageMax}}"
+            bindinput="onInput"
+            data-field="ageMax"
+          />
+          <text class="unit">岁</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">身高</view>
+      <view class="range-slider">
+        <view class="range-inputs">
+          <input 
+            type="number" 
+            placeholder="最小" 
+            value="{{filterData.heightMin}}"
+            bindinput="onInput"
+            data-field="heightMin"
+          />
+          <text class="sep">-</text>
+          <input 
+            type="number" 
+            placeholder="最大" 
+            value="{{filterData.heightMax}}"
+            bindinput="onInput"
+            data-field="heightMax"
+          />
+          <text class="unit">cm</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">学历</view>
+      <view class="tag-group">
+        <view 
+          wx:for="{{educationList}}" 
+          wx:key="*this"
+          class="tag {{filterData.education === item ? 'active' : ''}}"
+          bindtap="selectEducation"
+          data-value="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">收入</view>
+      <view class="tag-group">
+        <view 
+          wx:for="{{incomeList}}" 
+          wx:key="*this"
+          class="tag {{filterData.income === item ? 'active' : ''}}"
+          bindtap="selectIncome"
+          data-value="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">城市</view>
+      <view class="tag-group">
+        <view 
+          wx:for="{{cityList}}" 
+          wx:key="*this"
+          class="tag {{filterData.city === item ? 'active' : ''}}"
+          bindtap="selectCity"
+          data-value="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">其他</view>
+      <view class="switch-item">
+        <text class="switch-label">只看已认证</text>
+        <switch 
+          checked="{{filterData.verifiedOnly}}" 
+          bindchange="onSwitchChange"
+          data-field="verifiedOnly"
+          color="#ff6b6b"
+        />
+      </view>
+      <view class="switch-item">
+        <text class="switch-label">只看有照片</text>
+        <switch 
+          checked="{{filterData.hasPhotoOnly}}" 
+          bindchange="onSwitchChange"
+          data-field="hasPhotoOnly"
+          color="#ff6b6b"
+        />
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="footer">
+    <button class="confirm-btn btn-primary" bindtap="confirmFilter">
+      确定筛选
+    </button>
+  </view>
+</view>

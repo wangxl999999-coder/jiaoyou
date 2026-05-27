@@ -1,0 +1,116 @@
+<view class="container">
+  <view class="header">
+    <text class="title">实名认证</text>
+    <text class="subtitle">为了保证交友安全，请完成实名认证</text>
+  </view>
+
+  <view class="step-indicator">
+    <view class="step {{currentStep >= 1 ? 'active' : ''}}">
+      <view class="step-circle">1</view>
+      <text class="step-text">身份证</text>
+    </view>
+    <view class="step-line {{currentStep >= 2 ? 'active' : ''}}"></view>
+    <view class="step {{currentStep >= 2 ? 'active' : ''}}">
+      <view class="step-circle">2</view>
+      <text class="step-text">人脸验证</text>
+    </view>
+    <view class="step-line {{currentStep >= 3 ? 'active' : ''}}"></view>
+    <view class="step {{currentStep >= 3 ? 'active' : ''}}">
+      <view class="step-circle">3</view>
+      <text class="step-text">完成</text>
+    </view>
+  </view>
+
+  <view class="auth-content">
+    <view wx:if="{{currentStep === 1}}" class="step-content">
+      <view class="form-group">
+        <text class="label">真实姓名</text>
+        <view class="input-wrapper">
+          <input 
+            placeholder="请输入真实姓名" 
+            value="{{realName}}"
+            bindinput="onNameInput"
+          />
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="label">身份证号</text>
+        <view class="input-wrapper">
+          <input 
+            placeholder="请输入18位身份证号" 
+            maxlength="18"
+            value="{{idCard}}"
+            bindinput="onIdCardInput"
+          />
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="label">身份证照片</text>
+        <view class="id-card-upload">
+          <view class="upload-item" bindtap="uploadIdCardFront">
+            <image wx:if="{{idCardFront}}" src="{{idCardFront}}" class="id-photo" mode="aspectFill"/>
+            <view wx:else class="upload-placeholder">
+              <text class="upload-icon">📷</text>
+              <text class="upload-text">身份证正面</text>
+            </view>
+          </view>
+          <view class="upload-item" bindtap="uploadIdCardBack">
+            <image wx:if="{{idCardBack}}" src="{{idCardBack}}" class="id-photo" mode="aspectFill"/>
+            <view wx:else class="upload-placeholder">
+              <text class="upload-icon">📷</text>
+              <text class="upload-text">身份证背面</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <button class="next-btn btn-primary" bindtap="nextStep" disabled="{{!canSubmitStep1}}">
+        下一步
+      </button>
+    </view>
+
+    <view wx:if="{{currentStep === 2}}" class="step-content">
+      <view class="face-verify-section">
+        <view class="face-preview">
+          <image wx:if="{{facePhoto}}" src="{{facePhoto}}" class="face-photo" mode="aspectFill"/>
+          <view wx:else class="face-placeholder">
+            <text class="face-icon">😊</text>
+            <text class="face-text">点击开始人脸识别</text>
+          </view>
+        </view>
+        
+        <view class="face-tips">
+          <text class="tip-title">验证须知</text>
+          <text class="tip-item">• 请确保光线充足，面部清晰可见</text>
+          <text class="tip-item">• 请摘下帽子、口罩等遮挡物</text>
+          <text class="tip-item">• 请正对手机，保持面部在框内</text>
+        </view>
+
+        <button wx:if="{{!facePhoto}}" class="face-btn btn-primary" bindtap="startFaceVerify">
+          开始人脸识别
+        </button>
+        <button wx:else class="face-btn btn-primary" bindtap="submitAuth">
+          提交认证
+        </button>
+      </view>
+    </view>
+
+    <view wx:if="{{currentStep === 3}}" class="step-content">
+      <view class="success-section">
+        <text class="success-icon">✅</text>
+        <text class="success-title">认证成功</text>
+        <text class="success-subtitle">您的实名认证已通过审核</text>
+      </view>
+
+      <button class="complete-btn btn-primary" bindtap="goToProfile">
+        完善个人资料
+      </button>
+    </view>
+  </view>
+
+  <view class="tips">
+    <text>🔒 您的信息将被严格保密，仅用于身份验证</text>
+  </view>
+</view>

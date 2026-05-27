@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="logo-section">
+    <view class="logo">
+      <text class="logo-icon">💕</text>
+    </view>
+    <text class="app-name">缘来是你</text>
+    <text class="app-slogan">遇见你，是我最大的幸运</text>
+  </view>
+
+  <view class="login-form">
+    <view class="form-title">手机号登录</view>
+    
+    <view class="input-wrapper">
+      <input 
+        type="number" 
+        placeholder="请输入手机号" 
+        maxlength="11"
+        value="{{phone}}"
+        bindinput="onPhoneInput"
+      />
+    </view>
+
+    <view class="input-wrapper code-wrapper">
+      <input 
+        type="number" 
+        placeholder="请输入验证码" 
+        maxlength="6"
+        value="{{code}}"
+        bindinput="onCodeInput"
+      />
+      <button 
+        class="code-btn {{countdown > 0 ? 'disabled' : ''}}" 
+        bindtap="sendCode"
+        disabled="{{countdown > 0}}"
+      >
+        {{countdown > 0 ? countdown + 's' : '获取验证码'}}
+      </button>
+    </view>
+
+    <button class="login-btn btn-primary" bindtap="phoneLogin" disabled="{{!canLogin}}">
+      登录
+    </button>
+
+    <view class="divider-line">
+      <text class="line"></text>
+      <text class="divider-text">其他登录方式</text>
+      <text class="line"></text>
+    </view>
+
+    <button class="wechat-login-btn" bindtap="wechatLogin">
+      <text class="wechat-icon">💬</text>
+      微信一键登录
+    </button>
+
+    <view class="agreement">
+      <checkbox-group bindchange="onAgreementChange">
+        <label class="agreement-label">
+          <checkbox value="agree" checked="{{agreed}}" color="#ff6b6b"/>
+          <text>我已阅读并同意</text>
+          <text class="link">《用户协议》</text>
+          <text>和</text>
+          <text class="link">《隐私政策》</text>
+        </label>
+      </checkbox-group>
+    </view>
+  </view>
+</view>

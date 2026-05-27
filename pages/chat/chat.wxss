@@ -1,0 +1,227 @@
+.container {
+  padding: 0;
+  background: #f5f5f5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-scroll {
+  flex: 1;
+  padding: 20rpx;
+}
+
+.chat-messages {
+  padding-bottom: 20rpx;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 30rpx;
+}
+
+.message.self {
+  flex-direction: row-reverse;
+}
+
+.msg-avatar {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.msg-content {
+  max-width: 70%;
+  margin: 0 16rpx;
+}
+
+.msg-bubble {
+  padding: 20rpx 28rpx;
+  border-radius: 20rpx;
+  word-break: break-all;
+}
+
+.message.other .text-bubble {
+  background: white;
+  border-top-left-radius: 6rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.message.self .text-bubble {
+  background: #ff6b6b;
+  border-top-right-radius: 6rpx;
+  font-size: 28rpx;
+  color: white;
+}
+
+.image-bubble {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.msg-image {
+  width: 300rpx;
+  border-radius: 12rpx;
+}
+
+.voice-bubble {
+  display: flex;
+  align-items: center;
+  min-width: 120rpx;
+}
+
+.message.self .voice-bubble {
+  background: #ff6b6b;
+  border-top-right-radius: 6rpx;
+  color: white;
+  flex-direction: row-reverse;
+}
+
+.message.other .voice-bubble {
+  background: white;
+  border-top-left-radius: 6rpx;
+  color: #333;
+}
+
+.voice-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.message.self .voice-icon {
+  margin-right: 0;
+  margin-left: 12rpx;
+}
+
+.voice-duration {
+  font-size: 26rpx;
+}
+
+.emoji-bubble {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.emoji-text {
+  font-size: 80rpx;
+}
+
+.msg-time {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+  text-align: center;
+}
+
+.input-bar {
+  background: white;
+  padding: 16rpx 24rpx;
+  display: flex;
+  align-items: center;
+  border-top: 1rpx solid #eee;
+}
+
+.input-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-right: 16rpx;
+}
+
+.action-icon {
+  font-size: 40rpx;
+  padding: 8rpx;
+}
+
+.action-icon.recording {
+  color: #ff3b30;
+}
+
+.input-wrapper {
+  flex: 1;
+  background: #f8f8f8;
+  border-radius: 30rpx;
+  padding: 16rpx 28rpx;
+}
+
+.input-wrapper input {
+  font-size: 28rpx;
+}
+
+.send-btn {
+  background: #e0e0e0;
+  color: white;
+  border-radius: 30rpx;
+  padding: 0 28rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  border: none;
+  margin-left: 12rpx;
+}
+
+.send-btn.active {
+  background: #ff6b6b;
+}
+
+.emoji-panel {
+  background: white;
+  border-top: 1rpx solid #eee;
+  max-height: 400rpx;
+}
+
+.emoji-scroll {
+  max-height: 400rpx;
+}
+
+.emoji-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 16rpx;
+}
+
+.emoji-item {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+}
+
+.recording-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.recording-content {
+  text-align: center;
+  color: white;
+}
+
+.recording-icon {
+  display: block;
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.recording-text {
+  font-size: 28rpx;
+}

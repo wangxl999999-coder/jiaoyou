@@ -1,0 +1,90 @@
+<view class="container">
+  <scroll-view 
+    scroll-y 
+    class="chat-scroll" 
+    scroll-into-view="{{scrollToId}}"
+    scroll-with-animation
+  >
+    <view class="chat-messages">
+      <view 
+        wx:for="{{messages}}" 
+        wx:key="id" 
+        id="msg-{{index}}"
+        class="message {{item.isSelf ? 'self' : 'other'}}"
+      >
+        <image 
+          wx:if="{{!item.isSelf}}" 
+          src="{{chatAvatar}}" 
+          class="msg-avatar"
+        />
+        
+        <view class="msg-content">
+          <view wx:if="{{item.type === 'text'}}" class="msg-bubble text-bubble">
+            {{item.content}}
+          </view>
+          <view wx:if="{{item.type === 'image'}}" class="msg-bubble image-bubble" bindtap="previewImage" data-url="{{item.content}}">
+            <image src="{{item.content}}" class="msg-image" mode="widthFix"/>
+          </view>
+          <view wx:if="{{item.type === 'voice'}}" class="msg-bubble voice-bubble" bindtap="playVoice" data-index="{{index}}">
+            <text class="voice-icon">🎤</text>
+            <text class="voice-duration">{{item.duration}}"</text>
+          </view>
+          <view wx:if="{{item.type === 'emoji'}}" class="msg-bubble emoji-bubble">
+            <text class="emoji-text">{{item.content}}</text>
+          </view>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+
+        <image 
+          wx:if="{{item.isSelf}}" 
+          src="{{myAvatar}}" 
+          class="msg-avatar"
+        />
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <view class="input-actions">
+      <text class="action-icon" bindtap="chooseImage">🖼</text>
+      <text class="action-icon" bindtap="startVoice" wx:if="{{!isRecording}}">🎤</text>
+      <text class="action-icon recording" bindtap="stopVoice" wx:if="{{isRecording}}">⏺</text>
+      <text class="action-icon" bindtap="showEmoji">😊</text>
+    </view>
+    <view class="input-wrapper">
+      <input 
+        placeholder="输入消息..." 
+        value="{{inputText}}"
+        bindinput="onInput"
+        bindconfirm="sendMessage"
+        confirm-type="send"
+      />
+    </view>
+    <button class="send-btn {{inputText ? 'active' : ''}}" bindtap="sendMessage" disabled="{{!inputText}}">
+      发送
+    </button>
+  </view>
+
+  <view class="emoji-panel" wx:if="{{showEmojiPanel}}">
+    <scroll-view scroll-y class="emoji-scroll">
+      <view class="emoji-grid">
+        <view 
+          wx:for="{{emojiList}}" 
+          wx:key="*this"
+          class="emoji-item"
+          bindtap="insertEmoji"
+          data-emoji="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="recording-overlay" wx:if="{{isRecording}}" catchtouchmove="true">
+    <view class="recording-content">
+      <text class="recording-icon">🎤</text>
+      <text class="recording-text">松开发送，上滑取消</text>
+    </view>
+  </view>
+</view>
