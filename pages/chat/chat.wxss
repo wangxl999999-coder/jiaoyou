@@ -143,24 +143,27 @@
 .input-wrapper {
   flex: 1;
   background: #f8f8f8;
-  border-radius: 30rpx;
-  padding: 16rpx 28rpx;
+  border-radius: 40rpx;
+  padding: 20rpx 32rpx;
+  min-height: 72rpx;
 }
 
 .input-wrapper input {
-  font-size: 28rpx;
+  font-size: 30rpx;
+  line-height: 1.5;
 }
 
 .send-btn {
   background: #e0e0e0;
   color: white;
-  border-radius: 30rpx;
-  padding: 0 28rpx;
-  height: 64rpx;
-  line-height: 64rpx;
-  font-size: 26rpx;
+  border-radius: 40rpx;
+  padding: 0 24rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 28rpx;
   border: none;
-  margin-left: 12rpx;
+  margin-left: 16rpx;
+  min-width: 100rpx;
 }
 
 .send-btn.active {

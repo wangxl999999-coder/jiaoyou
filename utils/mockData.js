@@ -465,9 +465,9 @@ const hobbiesList = [
   '养花', '宠物', '钓鱼', '爬山', '露营', '滑雪', '冲浪', '潜水'
 ]
 
-const educationList = ['高中', '大专', '本科', '硕士', '博士']
-const incomeList = ['5k以下', '5k-10k', '10k-20k', '20k-50k', '50k以上']
-const cityList = ['北京', '上海', '广州', '深圳', '杭州', '成都', '南京', '武汉', '西安', '重庆']
+const educationList = ['请选择', '高中', '大专', '本科', '硕士', '博士']
+const incomeList = ['请选择', '5k以下', '5k-10k', '10k-20k', '20k-50k', '50k以上']
+const cityList = ['请选择', '北京', '上海', '广州', '深圳', '杭州', '成都', '南京', '武汉', '西安', '重庆']
 
 module.exports = {
   mockUsers,

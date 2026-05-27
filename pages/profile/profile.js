@@ -31,12 +31,13 @@ Page({
     educationList,
     incomeList,
     cityList,
-    cityIndex: -1,
-    educationIndex: -1,
-    incomeIndex: -1,
-    preferredEducationIndex: -1,
-    preferredIncomeIndex: -1,
-    preferredCityIndex: -1
+    cityIndex: 0,
+    educationIndex: 0,
+    incomeIndex: 0,
+    preferredEducationIndex: 0,
+    preferredIncomeIndex: 0,
+    preferredCityIndex: 0,
+    hobbiesSelected: {}
   },
 
   onLoad() {
@@ -64,15 +65,23 @@ Page({
       if (userInfo.preferredIncomeMin) formData.preferredIncomeMin = userInfo.preferredIncomeMin
       if (userInfo.preferredCity) formData.preferredCity = userInfo.preferredCity
 
+      const hobbiesSelected = {}
+      if (userInfo.hobbies) {
+        userInfo.hobbies.forEach(hobby => {
+          hobbiesSelected[hobby] = true
+        })
+      }
+
       this.setData({
         formData,
         age: userInfo.birthday ? calculateAge(userInfo.birthday) : 0,
-        cityIndex: cityList.indexOf(userInfo.city),
-        educationIndex: educationList.indexOf(userInfo.education),
-        incomeIndex: incomeList.indexOf(userInfo.income),
-        preferredEducationIndex: educationList.indexOf(userInfo.preferredEducation),
-        preferredIncomeIndex: incomeList.indexOf(userInfo.preferredIncomeMin),
-        preferredCityIndex: cityList.indexOf(userInfo.preferredCity)
+        cityIndex: userInfo.city ? cityList.indexOf(userInfo.city) : 0,
+        educationIndex: userInfo.education ? educationList.indexOf(userInfo.education) : 0,
+        incomeIndex: userInfo.income ? incomeList.indexOf(userInfo.income) : 0,
+        preferredEducationIndex: userInfo.preferredEducation ? educationList.indexOf(userInfo.preferredEducation) : 0,
+        preferredIncomeIndex: userInfo.preferredIncomeMin ? incomeList.indexOf(userInfo.preferredIncomeMin) : 0,
+        preferredCityIndex: userInfo.preferredCity ? cityList.indexOf(userInfo.preferredCity) : 0,
+        hobbiesSelected
       })
     }
   },
@@ -104,7 +113,7 @@ Page({
     const index = e.detail.value
     this.setData({
       cityIndex: index,
-      'formData.city': cityList[index]
+      'formData.city': index > 0 ? cityList[index] : ''
     })
   },
 
@@ -112,7 +121,7 @@ Page({
     const index = e.detail.value
     this.setData({
       educationIndex: index,
-      'formData.education': educationList[index]
+      'formData.education': index > 0 ? educationList[index] : ''
     })
   },
 
@@ -120,7 +129,7 @@ Page({
     const index = e.detail.value
     this.setData({
       incomeIndex: index,
-      'formData.income': incomeList[index]
+      'formData.income': index > 0 ? incomeList[index] : ''
     })
   },
 
@@ -128,7 +137,7 @@ Page({
     const index = e.detail.value
     this.setData({
       preferredEducationIndex: index,
-      'formData.preferredEducation': educationList[index]
+      'formData.preferredEducation': index > 0 ? educationList[index] : ''
     })
   },
 
@@ -136,7 +145,7 @@ Page({
     const index = e.detail.value
     this.setData({
       preferredIncomeIndex: index,
-      'formData.preferredIncomeMin': incomeList[index]
+      'formData.preferredIncomeMin': index > 0 ? incomeList[index] : ''
     })
   },
 
@@ -144,7 +153,7 @@ Page({
     const index = e.detail.value
     this.setData({
       preferredCityIndex: index,
-      'formData.preferredCity': cityList[index]
+      'formData.preferredCity': index > 0 ? cityList[index] : ''
     })
   },
 
@@ -196,14 +205,18 @@ Page({
   toggleHobby(e) {
     const hobby = e.currentTarget.dataset.hobby
     const hobbies = [...this.data.formData.hobbies]
+    const hobbiesSelected = { ...this.data.hobbiesSelected }
     const index = hobbies.indexOf(hobby)
     if (index > -1) {
       hobbies.splice(index, 1)
+      hobbiesSelected[hobby] = false
     } else {
       hobbies.push(hobby)
+      hobbiesSelected[hobby] = true
     }
     this.setData({
-      'formData.hobbies': hobbies
+      'formData.hobbies': hobbies,
+      hobbiesSelected
     })
   },
 

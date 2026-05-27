@@ -1,3 +1,5 @@
+const { educationList, incomeList } = require('./mockData.js')
+
 const formatTime = date => {
   const year = date.getFullYear()
   const month = date.getMonth() + 1
@@ -43,19 +45,17 @@ const calculateMatchScore = (user1, user2) => {
   }
 
   if (user1.preferredEducation && user2.education) {
-    const educationLevels = ['高中', '大专', '本科', '硕士', '博士']
-    const user1Level = educationLevels.indexOf(user1.preferredEducation)
-    const user2Level = educationLevels.indexOf(user2.education)
-    if (user2Level >= user1Level) {
+    const user1Level = educationList.indexOf(user1.preferredEducation)
+    const user2Level = educationList.indexOf(user2.education)
+    if (user2Level >= user1Level && user1Level > 0) {
       score += 15
     }
   }
 
   if (user1.preferredIncomeMin && user2.income) {
-    const incomeLevels = ['5k以下', '5k-10k', '10k-20k', '20k-50k', '50k以上']
-    const user1Min = incomeLevels.indexOf(user1.preferredIncomeMin)
-    const user2Level = incomeLevels.indexOf(user2.income)
-    if (user2Level >= user1Min) {
+    const user1Min = incomeList.indexOf(user1.preferredIncomeMin)
+    const user2Level = incomeList.indexOf(user2.income)
+    if (user2Level >= user1Min && user1Min > 0) {
       score += 15
     }
   }

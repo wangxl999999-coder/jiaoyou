@@ -13,9 +13,9 @@ Page({
       verifiedOnly: false,
       hasPhotoOnly: false
     },
-    educationList,
-    incomeList,
-    cityList
+    educationList: educationList.slice(1),
+    incomeList: incomeList.slice(1),
+    cityList: cityList.slice(1)
   },
 
   onInput(e) {
